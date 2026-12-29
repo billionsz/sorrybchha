@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sorry, Mera Bchha</title>
+<meta name="claude:search" content="A romantic apology page with photos, poems and music. The reader opens a heart, scrolls through animated memories and answers a forgiveness question.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--bg2:#eee3fb;--ink:#4a2340;--rose:#d6336c;--card:#fff;--gold:#f59f00;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241027;--bg2:#351a45;--ink:#ffe5f0;--rose:#ff8fb8;--card:#46234f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#241027;--bg2:#351a45;--ink:#ffe5f0;--rose:#ff8fb8;--card:#46234f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(var(--bg),var(--bg2),var(--bg),var(--bg2),var(--bg));color:var(--ink);font:500 1.1rem/1.75 Quicksand,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Kalam,cursive;color:var(--rose);line-height:1.2;margin:.3em 0}h1{font-size:clamp(2.6rem,11vw,5.5rem)}h2{font-size:2.1rem}
+p{max-width:34rem;margin:1rem auto}
+header,.end{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 1.2rem}
+.m{min-height:90vh;display:flex;flex-wrap:wrap;gap:2.5rem;align-items:center;justify-content:center;padding:3rem 1.2rem;perspective:1000px}
+.m:nth-of-type(even){flex-direction:row-reverse}.tx{flex:1 1 18rem;max-width:34rem}
+.ph{margin:0;width:min(84vw,360px);background:var(--card);padding:10px 10px 34px;border-radius:8px;box-shadow:0 18px 45px #a0246055;opacity:0;transition:1.3s cubic-bezier(.2,1.2,.3,1);position:relative}
+.ph:after{content:"\2665";position:absolute;bottom:0;left:0;right:0;color:var(--rose);font-size:1.4rem;animation:beat 1.2s infinite}
+.ph img{display:block;width:100%;border-radius:4px}
+.left{transform:translateX(-90vw) rotate(-25deg)}.right{transform:translateX(90vw) rotate(25deg)}.flip{transform:rotateY(100deg)}.zoom{transform:scale(.2)}.rise{transform:translateY(200px) rotateX(50deg)}.spin{transform:rotate(-360deg) scale(.1)}
+.ph.on{opacity:1;transform:rotate(-2deg)}.m:nth-of-type(even) .ph.on{transform:rotate(2deg)}
+.r{opacity:0;transform:translateY(35px);filter:blur(8px);transition:1s .4s}.r.on{opacity:1;transform:none;filter:none}
+.poem{font-weight:700}
+button{font:700 1.05rem Quicksand,sans-serif;border:2px solid var(--rose);background:var(--card);color:var(--ink);border-radius:99px;padding:.8rem 1.4rem;cursor:pointer;transition:.25s}
+button:hover{background:var(--rose);color:var(--bg);transform:scale(1.07)}
+#gate{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:1s}
+#gate.gone{opacity:0;visibility:hidden}
+#open{font-size:6rem;border:0;background:none;color:var(--rose);animation:beat 1.2s infinite}#open:hover{background:none;color:var(--rose)}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.box{background:var(--card);margin:2rem auto;padding:1.5rem;width:min(90vw,26rem);border-radius:40px 8px;box-shadow:0 15px 40px #a0246044}
+#disc{width:90px;height:90px;margin:auto;border-radius:50%;background:repeating-radial-gradient(#4a2340 0 4px,#6d3560 5px 7px);border:14px solid var(--rose);animation:turn 3s linear infinite paused}
+.playing #disc{animation-play-state:running}@keyframes turn{to{transform:rotate(1turn)}}
+input[type=range]{width:100%;accent-color:var(--rose)}
+.opts{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;max-width:30rem}
+#ans{font-weight:700;min-height:6rem}
+.f{position:fixed;top:-30px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(50px,110vh) rotate(400deg)}}
+.later{display:none!important}.nx{flex-basis:100%;margin:1rem auto;text-align:center}.nx button{animation:beat 1.6s infinite;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="gate"><h2>Ek baat kehni hai</h2><p>Mera bchha, gussa ho, phir bhi ek baar ye dil khol lo.</p><button id="open" aria-label="Open the heart">&#10084;</button><p>Tap the heart, mera bchha (sound on).</p></div>
+<header><h1>I am sorry, Tanvi</h1><p class="r">Mera bchha, ye chhoti si duniya maine sirf tumhare liye banayi hai. Ek ek karke kholna.</p><p class="r">Mera bchha, I could not say it all properly, so I wrote it down.</p></header>
+<section class="m"><figure class="ph zoom"><img src="little.jpg" alt="Chhoti si Tanvi"></figure><div class="tx"><h2 class="r">Chhoti si Tanvi</h2><p class="poem r">Itni si thi, aankhon mein poori duniya liye,<br>haathon mein choodiyan, chehre pe sawaal kiye.<br>Us waqt main saath nahi tha, mera bchha,<br>par aaj chahta hoon ye muskaan hamesha jiye.</p></div></section><section class="m"><figure class="ph left"><img src="selfie.jpg" alt="The smile I miss"></figure><div class="tx"><h2 class="r">The smile I miss</h2><p class="r">Mera bchha, when you smile like this, even a bad day gives up and turns good. I hate that my mistake took that smile away. I am not sorry because you are upset with me. I am sorry because I hurt you.</p></div></section><section class="m"><figure class="ph flip"><img src="purple.jpg" alt="Meri galti"></figure><div class="tx"><h2 class="r">Meri galti</h2><p class="r">Mera bchha, main koi bahana nahi dunga. Galti meri thi. Jab tumhe mujhse samajh aur pyaar chahiye tha, tab maine tumhe dukh diya. Tumhara gussa bilkul sahi hai, aur main usse sunne ke liye tayyar hoon.</p></div></section><section class="m"><figure class="ph right"><img src="temple.jpg" alt="Meri dua"></figure><div class="tx"><h2 class="r">Meri dua</h2><p class="poem r">Phoolon ke beech tum shaant si baithi ho,<br>jaise koi dua khud dua maang rahi ho.<br>Meri bas ek mannat hai, mera bchha,<br>jahan bhi raho, tum muskura rahi ho.</p></div></section><section class="m"><figure class="ph rise"><img src="hills.jpg" alt="Pahadon jitna pyaar"></figure><div class="tx"><h2 class="r">Pahadon jitna pyaar</h2><p class="r">Mera bchha, these mountains are big, but what you mean to me is bigger. You are my calm, my favourite notification, my home on days when nothing feels right. I do not want to just say I will change. I want you to see it, slowly and every day.</p></div></section><section class="m"><figure class="ph spin"><img src="call.jpg" alt="Hamari calls"></figure><div class="tx"><h2 class="r">Hamari calls</h2><p class="poem r">Woh chhoti si screen, woh lambi si raat,<br>tumhari hansi aur bematlab si baat.<br>I can live through many things, mera bchha,<br>but I never want a life where you are not my saath.</p></div></section><section class="m"><figure class="ph zoom"><img src="mehndi.jpg" alt="Vansh aur Tanvi"></figure><div class="tx"><h2 class="r">Vansh aur Tanvi</h2><p class="r">Mera bchha, mehndi ka rang kuch din mein utar jaata hai, par jo naam maine dil pe likha hai woh nahi utrega. Ladai hum dono ke beech hui, par main chahta hoon ki jeet hamare rishte ki ho.</p></div></section>
+<div class="box r" id="player"><h2>A song for you</h2><div id="disc"></div><p>Mera bchha, press play and just listen.</p><input id="seek" type="range" value="0" max="100" aria-label="Song position"><button id="play">Play</button></div>
+<section class="m" style="display:block;min-height:0"><h2 class="r">Mera waada</h2><p class="r">Mera bchha, I will listen before I argue. Gusse mein bhi izzat se baat karunga. Aur jo galti ki hai, usse dobara na karne ki poori koshish karunga.</p><p class="r poem">Rooth jaana haq hai tumhara,<br>manaana farz hai mera.<br>Jitna waqt chahiye lo, mera bchha,<br>intezaar karega ye Vansh tera.</p></section>
+<div class="end"><h2 class="r">Can You Please Forgive Me ?</h2><div class="opts r"><button data-a="0">Yes</button><button data-a="1">Naraz Hi Nhi Thi</button><button data-a="2">I Love You</button><button data-a="3">Sorry Bol 20 Baar</button></div><p id="ans" aria-live="polite"></p></div>
+<audio id="bg" src="background.mp3" loop preload="auto"></audio><audio id="song" src="song.mp3" preload="metadata"></audio>
+<script>
+const $=i=>document.getElementById(i),bg=$('bg'),song=$('song');bg.volume=.6;
+const go=a=>a.play().catch(()=>{});
+$('open').onclick=()=>{go(bg);$('gate').classList.add('gone');burst(40)};
+$('play').onclick=()=>song.paused?go(song):song.pause();
+song.onplay=()=>{bg.pause();$('play').textContent='Pause';$('player').classList.add('playing')};
+song.onpause=song.onended=()=>{go(bg);$('play').textContent='Play';$('player').classList.remove('playing')};
+song.ontimeupdate=()=>$('seek').value=song.currentTime/song.duration*100||0;
+$('seek').oninput=e=>{if(song.duration)song.currentTime=e.target.value/100*song.duration};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('.ph,.r').forEach(x=>x.classList.toggle('on',e.isIntersecting))),{threshold:.15});
+document.querySelectorAll('header,.m,.end').forEach(x=>io.observe(x));
+new IntersectionObserver(es=>es[0].isIntersecting&&$('player').classList.add('on')).observe($('player'));
+function drop(){const s=document.createElement('span');s.className='f';const h=Math.random()<.5;s.textContent=h?'\u2665':'\u273f';s.style.cssText=`left:${Math.random()*100}vw;color:${h?'var(--rose)':'var(--gold)'};font-size:${12+Math.random()*18}px;animation-duration:${4+Math.random()*5}s`;document.body.append(s);s.onanimationend=()=>s.remove()}
+function burst(n){for(let i=0;i<n;i++)setTimeout(drop,i*60)}
+setInterval(drop,600);
+const A=['Thank you, mera bchha. Tumne mujhe ek aur mauka diya, main iski kadar karunga.','Achha ji, mera bchha? Phir bhi sorry, kyunki tumhara dil dukha tha.','I love you too, mera bchha. Aaj, kal aur har din.'];
+let t;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{clearInterval(t);burst(60);const o=$('ans');if(b.dataset.a<3){o.textContent=A[b.dataset.a];return}let n=0;o.textContent='';t=setInterval(()=>{o.textContent+=++n+'. Sorry mera bchha. ';if(n==20)clearInterval(t)},250)});
+const steps=[...document.querySelectorAll('body>header,body>section,#player,.end')];
+const lines=['Ek chhoti si Tanvi se milo, mera bchha \u{1F380}','Apni pyaari smile dekho, mera bchha \u{1F338}','Meri galti bhi sun lo, mera bchha \u{1F614}','Meri dua padho, mera bchha \u{1F64F}','Pahadon tak chalein, mera bchha? \u{26F0}','Hamari call yaad hai, mera bchha? \u{1F4DE}','Mehndi wala raaz kholo, mera bchha \u{1F90E}','Ek gaana tumhare liye, mera bchha \u{1F3B6}','Mera waada sunogi, mera bchha? \u{1F91D}','Bas ek aakhri sawaal, mera bchha \u{1F49D}'];
+steps.forEach((s,i)=>{if(i)s.classList.add('later');const next=steps[i+1];if(!next)return;const d=document.createElement('div');d.className='nx';const b=document.createElement('button');b.textContent=lines[i];d.append(b);s.append(d);
+b.onclick=()=>{next.classList.remove('later');d.remove();burst(15);setTimeout(()=>next.scrollIntoView({behavior:'smooth'}),80)}});
+</script></body></html>
