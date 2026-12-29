@@ -17,10 +17,10 @@ header,.end{min-height:90vh;display:flex;flex-direction:column;justify-content:c
 .ph img{display:block;width:100%;border-radius:4px}
 .left{transform:translateX(-90vw) rotate(-25deg)}.right{transform:translateX(90vw) rotate(25deg)}.flip{transform:rotateY(100deg)}.zoom{transform:scale(.2)}.rise{transform:translateY(200px) rotateX(50deg)}.spin{transform:rotate(-360deg) scale(.1)}
 .ph.on{opacity:1;transform:rotate(-2deg)}.m:nth-of-type(even) .ph.on{transform:rotate(2deg)}
-.r{opacity:0;transform:translateY(35px);filter:blur(8px);transition:1s .4s}.r.on{opacity:1;transform:none;filter:none}
+.r{opacity:0;transform:translateY(35px);transition:1s .4s}.r.on{opacity:1;transform:none}
 .poem{font-weight:700}
 button{font:700 1.05rem Quicksand,sans-serif;border:2px solid var(--rose);background:var(--card);color:var(--ink);border-radius:99px;padding:.8rem 1.4rem;cursor:pointer;transition:.25s}
-button:hover{background:var(--rose);color:var(--bg);transform:scale(1.07)}
+@media(hover:hover){button:hover{background:var(--rose);color:var(--bg)}}button:active{transform:scale(.95)}
 #gate{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:1s}
 #gate.gone{opacity:0;visibility:hidden}
 #open{font-size:6rem;border:0;background:none;color:var(--rose);animation:beat 1.2s infinite}#open:hover{background:none;color:var(--rose)}
@@ -34,6 +34,14 @@ input[type=range]{width:100%;accent-color:var(--rose)}
 .f{position:fixed;top:-30px;pointer-events:none;z-index:5;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(50px,110vh) rotate(400deg)}}
 .later{display:none!important}.nx{flex-basis:100%;margin:1rem auto;text-align:center}.nx button{animation:beat 1.6s infinite;max-width:90vw}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+header,section,.end{overflow:hidden;overflow:clip;width:100%}
+#gate{overflow-y:auto}
+@media(max-width:760px){body{font-size:1rem}header,.end{min-height:85vh;min-height:85svh}
+.m,.m:nth-of-type(even){flex-direction:column;flex-wrap:nowrap;min-height:0;gap:1.2rem;padding:2.5rem 1rem}
+.tx{flex:none;width:100%}.nx{flex-basis:auto}
+.ph{width:auto;max-width:86vw}.ph img{width:auto;max-width:100%;max-height:65vh;max-height:65svh;min-width:200px;object-fit:cover;margin:auto}
+button{min-height:48px;touch-action:manipulation}.opts button{flex:1 1 100%}h2{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="gate"><h2>Ek baat kehni hai</h2><p>Mera bchha, gussa ho, phir bhi ek baar ye dil khol lo.</p><button id="open" aria-label="Open the heart">&#10084;</button><p>Tap the heart, mera bchha (sound on).</p></div>
@@ -49,10 +57,11 @@ const go=a=>a.play().catch(()=>{});
 $('open').onclick=()=>{go(bg);$('gate').classList.add('gone');burst(40)};
 $('play').onclick=()=>song.paused?go(song):song.pause();
 song.onplay=()=>{bg.pause();$('play').textContent='Pause';$('player').classList.add('playing')};
-song.onpause=song.onended=()=>{go(bg);$('play').textContent='Play';$('player').classList.remove('playing')};
+song.onpause=song.onended=()=>{if(!document.hidden)go(bg);$('play').textContent='Play';$('player').classList.remove('playing')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){song.pause();bg.pause()}else if($('gate').classList.contains('gone'))go(bg)});
 song.ontimeupdate=()=>$('seek').value=song.currentTime/song.duration*100||0;
 $('seek').oninput=e=>{if(song.duration)song.currentTime=e.target.value/100*song.duration};
-const io=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('.ph,.r').forEach(x=>x.classList.toggle('on',e.isIntersecting))),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('.ph,.r').forEach(x=>e.isIntersecting&&x.classList.add('on'))),{threshold:.05});
 document.querySelectorAll('header,.m,.end').forEach(x=>io.observe(x));
 new IntersectionObserver(es=>es[0].isIntersecting&&$('player').classList.add('on')).observe($('player'));
 function drop(){const s=document.createElement('span');s.className='f';const h=Math.random()<.5;s.textContent=h?'\u2665':'\u273f';s.style.cssText=`left:${Math.random()*100}vw;color:${h?'var(--rose)':'var(--gold)'};font-size:${12+Math.random()*18}px;animation-duration:${4+Math.random()*5}s`;document.body.append(s);s.onanimationend=()=>s.remove()}
